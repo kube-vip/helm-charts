@@ -13,6 +13,11 @@ metadata:
     {{- toYaml . | nindent 4 }}
   {{- end }}
 spec:
+  {{- if .Values.namespaceOverride }}
+  namespaceSelector:
+    matchNames:
+      - {{ include "kube-vip.namespace" . | quote }}
+  {{- end }}
   selector:
     matchLabels:
       {{- include "kube-vip.selectorLabels" . | nindent 6 }}
